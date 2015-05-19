@@ -1,0 +1,114 @@
+<span style="font-size: small">
+<< prev
+</span> <span style="font-size: medium"> | 
+['''1''']
+[[General_Design_Decisions_from_Consolidation_Process|2]] 
+[[Main_tasks_in_the_development_plan|3]] 
+[[User Authentication and Session Management|4]] 
+| </span> <span style="font-size: small"> 
+[[General_Design_Decisions_from_Consolidation_Process|next >>]]</span>
+
+<p align="right">[{{fullurl:{{FULLPAGENAMEE}}|action=pdfbook}} Download security wiki pages as a PDF book]</p> 
+
+
+
+<font size="6">Introduction to the Security Expert Group</font>
+
+
+
+== ID Card ==
+
+{| class="uaal_project_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Expert Group: ''Security''
+|-
+| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Forge Project Home
+| http://forge.universaal.org/gf/project/uaalsecurity/
+|-
+| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | SVN Root Repository
+| http://forge.universaal.org/svn/uaalsecurity/
+|-
+| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Wiki Home
+| http://forge.universaal.org/wiki/Home
+|-
+| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Tracker Home
+| http://forge.universaal.org/gf/project/uaalsecurity/tracker/
+|-
+| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Forums
+| http://forge.universaal.org/gf/project/uaalsecurity/forum/
+|-
+| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
+| http://depot.universaal.org/hudson/job/security/
+|-
+| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+| http://depot.universaal.org/hudson/job/security/site/security.pom/apidocs/index.html
+|-
+| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+| http://depot.universaal.org/maven-repo/releases/org/universAAL/security/
+|-
+| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+| http://depot.universaal.org/maven-repo/snapshots/org/universAAL/security/
+|}
+
+==Definition==
+
+The main goal of the '''security and privacy-awareness''' expert group is about to identify security threats in Ambient Assisted Living (AAL) scenarios and proposing solutions to them.
+
+''AAL scenarios are characterized by functionalities which have intrinsic threats and security issues.''
+
+We identify three main features that characterize all the AAL scenarios, and must be taken into account in the security engineering of the “perfect” solution.
+
+#''Dynamism''
+#: AAL Components must adapt to hardware and software dynamic changes. 
+#''Heterogeneity''
+#: Several computing and communication devices with different security constraints
+#: Heterogeneous data with different security requirements.
+#''Supervision''
+
+The security group is going to identify the major threats in the AAL scenarios: user privacy and system attacks.
+ 
+#''User privacy''
+#: The disclosure of health details, personal preferences, habits and lifestyle, can easily lead to discrimination, blackmailing and problems in human relations.
+#: Data-mining issues, for example the possibility of a retailer being able to monitor the shopping behavior of customers can not only lead to an optimized supply chain, it may also be the basis of the “transparent customer” who can be manipulated and controlled.
+#''Identity theft''
+#: Identity theft is the act of obtaining identity information without the concerned person’s consent and for future activities criminal or not (intent). The more widely personal information becomes available, the greater is the risk of it being stolen by malicious persons and being used for fraud and other illegal activities.
+#''Malicious attacks''
+#:The term “malicious attack” subsumes a number of ways in which people attempt to access or damage a computer, mobile phone or other device. Such attacks can take many forms, can be active or passive. An active attack is a deliberate alteration or destruction of data or creation of false data. A passive attack consists of unauthorized monitoring, but not alteration or destruction of data (e.g., wiretapping).
+
+== Relationship to the Concrete Architecture ==
+
+This group covers one vertical building block of the architecture. The following figure represents which building block is related to the security expert group (the highlighted one).
+
+[[https://raw.githubusercontent.com/wiki/universAAL/security/ArchSecurityHighlight.png|800px]]
+
+The following abstract building block from the System Decomposition Model in the universAAL deliverable D1.3 Part IV falls into the scope of the security expert group and is described in the following pages.
+    
+[[https://raw.githubusercontent.com/wiki/universAAL/security/ArchSecurityBB.png|120px]]
+
+==Concerns & Requirements==
+
+The following requirements are related to this expert group. More information about the requirements can be found in [http://www.universaal.org/index.php?option=com_content&view=article&id=66&Itemid=15 D1.2-D].
+
+* '''RC2_R1''' ''Confidentiality:'' It is the way in which the information disclosed or managed by the system is treated. Each part of the system shall be aware of maintaining confidentiality of identifiable data, including controls on storage, handling, and sharing of data.
+* '''RC2_R2''' ''Integrity:'' Each part of the system shall be able to detect data modifications and prevent unauthorized modifications. This applies specifically to service user data, sensor data and commands sent to actuators, but could also apply to some extent to private communications between end-users.
+* '''RC2_R3''' ''Non-repudiation:'' It shall be possible to trace back every action on sensitive assets to the person or system component that performed it (e.g. to deal with misuse that could not be prevented with technical security mechanisms).
+* '''RC2_R4''' ''Privacy:'' Privacy is the right of individuals to keep information about them from being disclosed. End-users want to share personal information about themselves only with specific parties unauthorised access shall be prevented.
+
+* '''RC2_TR1''' ''Entity identification and authentication:'' System components shall identify and authenticate an entity (i.e. human users and other system components) that wants to use them.
+* '''RC2_TR2''' ''Entity Authorization:'' System components shall authorize human users and other system components before allowing them access to resources to prevent unauthorized access to and disclosure or usage of sensitive assets.
+* '''RC2_TR3''' ''Confidentiality and Integrity:'' System components shall protect data storage or communication to ensure confidentiality and integrity of this data.
+* '''RC2_TR4''' ''Auditing:'' All actions on sensitive assets, including failed access attempts, shall be logged.
+* '''RC2_TR5''' ''Non-repudiation of Origin:'' It shall be possible to trace back actions on sensitive assets to the human or system component that was responsible for this action.
+* '''RC2_TR6''' ''Usable Authentication:'' Mechanisms for authentication that improve usability like Single-Sign-On or multiple security levels of authentication with different confidence levels (initially basic but when required more reliable authentication) shall be provided.
+* '''RC2_TR7''' ''Sticky policy enforcement:'' Advanced authorization mechanisms shall be provided in order to cope with the distributed setting of multiple third-party services exchanging personal data (e.g. policies attached to data instead of simple centralized access control).
+* '''RC2_TR8''' ''Context based access control:'' Access control mechanisms shall be context aware to for instance prevent leaking de-tailed information in situations where less detailed information would have sufficed.
+* '''RC2_TR9''' ''Consent specification:'' A usable interface shall be provided to capture the consent of the end-user.
+* '''RC2_TR10''' ''Privacy protection:'' Mechanisms to prevent unauthorized profiling shall be provided to prevent leaking of information about who is using which service or leaking information between services.
+* '''RC2_TR11''' ''Service availability:'' Mechanisms to prevent malicious attackers and Denial-of-Service attacks shall be provided.
+* '''RC2_TR12''' ''Authentication and authorization in the multi-user settings:'' Entities shall be authenticated and authorized in the multi-user settings.
+
+== Chapters==
+
+*[[Home|Introduction to the Security Expert Group]]
+*[[General_Design_Decisions_from_Consolidation_Process|General Design Decisions from Consolidation Process]]
+*[[Main_tasks_in_the_development_plan|Main tasks in the development plan]]
+*[[User Authentication and Session Management|User Authentication and Session Management]]

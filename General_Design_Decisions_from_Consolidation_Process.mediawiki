@@ -1,0 +1,717 @@
+<span style="font-size: small">
+[[Home|<< prev]]
+</span> <span style="font-size: medium"> | 
+[[Home|1]] 
+['''2''']
+[[Main_tasks_in_the_development_plan|3]]
+[[User Authentication and Session Management|4]] 
+| </span> <span style="font-size: small"> 
+[[Main_tasks_in_the_development_plan|next >>]]</span>
+
+<p align="right">[{{fullurl:{{FULLPAGENAMEE}}|action=pdfbook}} Download security wiki pages as a PDF book]</p> 
+
+
+
+<font size="6">General Design Decisions from Consolidation Process</font>
+
+
+
+== Design decisions ==
+
+===Reference scenario===
+"Susan father has 77 years old and he lives alone in her house. Susan has heard about AAL services and decides to search in the uStore a service that helps her father with her nutritional habits. She has a registration in uStore as caregiver to her father with his permission, so first of all she logs in the uStore and provides a reference to her father’s profile. She defines some key words in the uStore searcher and the search engine executes a search based on the input. <br> Immediately Susan can analyze the search results that are adjusted based on her father's profile and the environment installed in the John's home. Susan finds a complete Nutritional service, besides there is a special offer: one payment before ordering the hardware and the software comes free as part of this service so Susan decides to buy it. <br> Recently, John has had a couple of falls and Susan is worried that I will happen again. As Susan is very satisfied with the services of the uStore, she decides to explore the uStore web site searching services for "emergency and personal risk management". She receives a list of suitable services sorted by rate. She reads comments that were written by other user and help him to decide what service is better for her father. The tracking application service will track her father 24/7 in indoors and outdoors environments and will notify/alert Susan if her father is in risky situation (falls, out of predefined area…). Three days later a service delivery provider goes to John house, installed the physical devices and left running the service. During installation, the service clearly identifies that service will access the GPS data from the mobile data continuously and additionally also access the address book to call for help when required. Susan father’s has to allow these to install the service and can be assured that no other data is accessible to the service. Susan father’s always takes her mobile device, were the tracking application is running constantly, since the service have been installed. <br> Susan father is in her house and in the morning he feels unwell and press the panic button in her mobile device integrated in the tracking application service. Immediately, the system accesses the address book to call for help and alerts Susan. The system starts a videoconference and Susan can talk with her father. After some minutes John recovers and decides to go out home to buy some things.  The tracking application service continues working and the system knows in every moment where the assisted person is. Susan is 50 kilometres away her father’s house and in this moment she is working so it is impossible for her visits her father.  However the tracking application has a web based interface with a map (i.e. provided by an API of Google Maps) where she can follow her father location in real time, plotted in the map. This web based interface is an authoring tool. Thank to that tool Susan is calm because she knows in every moment where her father is and where to find him in case of risk."
+
+This reference scenario can be found in eRoom<ref>Scenario definition: https://project.sintef.no/eRoomReq/Files/ikt/ICT-20097-ICTAgeing/0_4405f/scenario%201st%20version.docx</ref>.
+
+=== Sensitive assets ===
+
+''User data''
+
+End-users submit all kinds of personal information while using services. This data is stored and processed by the service providers and also exchanged between service providers. The information can range from simple user profiles containing for example a username and an e-mail address to very sensitive data about the health of the assisted person. 
+
+''Sensor data''
+
+A significant part of the information that is submitted to service providers is gathered through all kinds of sensors (e.g. health, position). This data is not sent to the service provider directly by the sensor, but is usually collected and possibly even processed at some kind of gateway first. The raw sensor data that is transferred from the sensor to such a gateway is a sensitive asset itself, before it becomes “user data”, because of the kind of information that is transmitted. 
+
+''Actuator access''
+
+Some services could be linked to actuators placed in the assisted person‟s house or even on the body. The scenarios from OASIS mention actuators that operate lights and household equipment as examples. Unauthorized access to such actuators could cause serious safety issues. 
+
+''Private communications between end-users''
+
+End-users might not only communicate with service providers, but also use the AAL system to have communications directly with each other. Since these communications could be of private nature (i.e. discussing personal information) they are a sensitive asset. 
+
+''Service membership''
+
+The fact that some person is a member of a certain service can already leak sensitive information about that person
+
+=== Threat analysis for universAAL ===
+
+==== Areas to secure ====
+[[https://raw.githubusercontent.com/wiki/universAAL/security/Areas_to_Secure.png]]
+
+==== Threat analysis for integrity ====
+
+{| class="uaal_table" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" | Threats
+! align="left" bgcolor="#DDDDDD" | Actor
+! align="left" bgcolor="#DDDDDD" | Location 
+! align="left" bgcolor="#DDDDDD" | Incentives/ Motivation
+! align="left" bgcolor="#DDDDDD" | Description
+! align="left" bgcolor="#DDDDDD" | Probability
+|-
+| T1 
+| Family member
+| AAL Space (measurement devices, gateway)
+| Wants to make use of the devices either for fun or for medical purposes.
+| Data is not associated with the right patient.
+| High
+
+|-
+| T2
+| Neighbors
+| PAN/LAN-IF, Gateway
+| 1) Hacking whizzkids, 2) Hacking devices for fun.
+| 1) uploading incorrect measurements, taking over control
+| low
+|-
+| T3
+| Internet hacker/malware provider
+| AAL Space (gateway)
+| Hacking devices for fun
+| Change data.
+| Low (except if PC).
+|-
+| T4
+| Internet hacker/malware provider
+| Remote Server
+| Fun, Vandalism, Ransom
+| Corruption and/or deletion of the data.
+| Medium
+|-
+| T5
+| Patient
+| Remote Server
+| Legal aspects
+| Claims that the data doesn’t belong to him and sue the service provider for wrong decision
+| Medium to High
+|-
+| T6
+| AAL Service Provider 
+| Remote Server
+| Reimbursement/Turnover
+| Corrupt data, Misinterpret/misrepresent/selective presentation
+| Low to medium
+|-
+| T7
+| IT Staff
+| Remote Server
+| Disgruntled  employee, Malicious employee
+| Change data.
+| Medium
+|-
+| T8
+| Nurse/ Doctor
+| Remote Server (EHR)
+| Unintentional Modification e.g. due to time pressure and bad usability, Intentional harm
+| Modification of the data (depends on the application, but most likely during the preparation of referral report).
+| Medium to High
+|-
+| T9
+| Doctor/Care Management
+| Remote Server
+| Competition against other services,  Reputation and liability protection, Competition amongst doctors
+| Misrepresentation of the performance (hiding of the cases), Corruption of the evidence data after the fact
+| Medium (or High depending on the cases).
+|-
+| T10
+| Service provider 
+| Remote Server
+| Reducing cost of the system development
+| Not well developed, Not following rules and regulations, Miss association of the data.
+| High
+|-
+| T11
+| Family member
+| PAN/LAN-IFs, Gateway
+| Wants to make use of the devices either for fun or for medical purposes.
+| Data is not associated with the right patient.
+| High
+|-
+| T12
+| End user
+| AAL Space (Home)
+| unintenctionally introducing virus when end user wants to make use of  open port (not controlled by uAAL) on the AAL aware node.
+| Universaal software can be affected by a virus (e.g. introduced in a usb stick)
+| High
+|-
+| T13   
+| AAL application developer 
+| Developer Depot   
+| Vandalism 
+| Provide a malicious application that will destroy data, operate on the home appliances with malicious purposes – burn a house, waste electrical power
+| Medium
+|-
+| T14   
+| A hacker/neighbor/a family member 
+| Inter-node communication on LAN
+| Vandalism 
+| Plug in a fake AAL node to send fake messages
+| Medium
+|-
+| T16   
+| A hacker/neighbor/a family member
+| Playback attack on LAN, Internet  
+| Vandalism 
+| feed wrong data into the AAL Space
+| Medium
+|-
+| T17   
+| A hacker or neighbor  
+| Internet (or WAN-IF)  
+| Vandalism 
+| Interfere with the network flow from the gateway to the Internet and send wrong data on behalf of AAL space to a remote system
+| High
+|-
+| T18
+| AAL application developer
+| Developer Depot
+| Vandalism 
+| Provide a malicious application that will destroy data, operate on the home appliances with malicious purposes – burn a house, waste electrical power, '''by overriding parts of universAAL middleware'''. For example, in OSGi, a ServiceBus OSGi service can be provided by the application, in additional to the ServiceBus OSGi service provided universAAL.org. That additional OSGi service can be given a higher "service.ranking" ranking property, causing it to be selected by the components that use ServiceBus. This way all the context events will be redirected the new malicious ServiceBus that could do operate any universAAL services it wants, overriding any security mechanisms of the ServiceBus provided by universaal.org.
+| Medium 
+|}
+
+==== Threat analysis for confidentiality ====
+
+{| class="uaal_table" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" | Threats
+! align="left" bgcolor="#DDDDDD" | Actor
+! align="left" bgcolor="#DDDDDD" | Location 
+! align="left" bgcolor="#DDDDDD" | Incentives/ Motivation
+! align="left" bgcolor="#DDDDDD" | Description
+! align="left" bgcolor="#DDDDDD" | Probability
+|-
+| T1 
+| AAL application developer
+| Developer Depot
+| Blackmail/Identity Theft 
+| Provide a malicious application that will steal the data
+| High
+
+|-
+| T2
+| A hacker/neighbor/a family member
+| WSN: Outside environment near the house, inside the house
+| Blackmail
+| Plug a sniffer to sniff the sensor data
+| Medium
+|-
+| T3
+| A hacker/neighbor/a family member
+| Inter-node communication on LAN
+| Blackmail/Identity Theft
+| Plug a sniffer to intercept inter-node communication
+| Medium
+|-
+| T4
+| A hacker/neighbor/a family member
+| Inter-node communication on LAN
+| Blackmail/Identity Theft
+| Plug in a fake AAL node to intercept inter-node communication
+| Medium
+|-
+| T5
+| A family member/guest/ home worker
+| AAL Node
+| Blackmail/fun
+| Login into an AAL Node at home and steal information
+| Medium
+|-
+| T6
+| A family member with hacking skills
+| AAL Node
+| Blackmail
+| Copy contents of the disk of AAL node and reverse engineer the contents (e.g. MySQL disk storage)
+| Low
+|-
+| T7
+| A hacker
+| Gateway to outside communication
+| Blackmail/Identity Theft
+| Tap the internet cables from the gateway to the Inernet and sniff the passing data
+| High
+|-
+| T8
+| A family member/guest/
+| AAL Node
+| Accidental
+| Hear/see confidential information from one of the output devices at home, during a login session with a legitimate user. For example, a reminder “Take your Prozac”
+| High
+|-
+| T9
+| A family member/guest
+| AAL Node
+| Blackmail
+| Copy/lookup information from one of the AAL nodes during the login session of legitimate user
+| Medium
+|-
+| T10
+| A hacker
+| Exporting gateway
+| Blackmail/Identity Theft
+| Connect to AAL Space thru the gateway and steal information
+| High
+|-
+| T11
+| A family member, guest/ home worker
+| AAL Node
+| Blackmail/Identity Theft
+| Install a Trojan horse on the AAL Node and steal the information from the disk, network, etc.
+| High
+|-
+| T12 
+| AAL application developer
+| Developer Depot
+| Blackmail/Identity Theft 
+| Provide a malicious application that will steal the data, by overriding parts of universAAL middleware, for example the ContextBus and do anything it wants with the data, overriding any security mechanisms of the ContextBus provided by universaal.org. See the T18 of Integrity threats that explains how this overriding can be done.
+| High
+|}
+
+== Analysis of input projects ==
+
+=== Explanation of security mechanisms ===
+
+==== Transport Layer Security (TLS) ====
+
+TLS is an industry de facto standard for providing transport level security. The main security functions provided by TLS consists of: authentication of nodes, point-to-point confidentiality and integrity. TLS is normally implemented on top of transport layer protocols (such as HTTP, FTP, SMTP, etc.). The most prominent use of TLS is to secure World Wide Web in the HTTPS protocol, widely being used for secure transactions in the domain of e-commerce.
+
+According to the TLS specifications, the server side authentication is mandatory while client side authentication is optional. Unilateral authentication is more apt for browser based scenarios where client wants to make sure that it is talking to a genuine server. This is also considered more suitable in the scenarios where the management of certificates is considered cumbersome task on the client side. The authentication is being performed by presenting x.509 certificates. Mutual authentication through x.509v3 certificates is usually used for communication inside big enterprises where the management of certification is considered to be an easy task. TLS supports different symmetric and asymmetric algorithms. The communicating parties agree on the use of the specific algorithm for the specific session during the handshake phase. The details about the different versions of TLS can be found in RFCs 2246, 4346 and 5246.
+
+==== XML Encryption ====
+XML encryption is a specification from W3C for encrypting any arbitrary digital content, also including XML document. The main advantage of the XML encryption over the TLS consists of: 1) XML encryption not only provides protection in transit but also at rest and 2) protocts data from intermediaries. In addition, XML encryption specification can be used to encrypt arbitrary part of an XML document. Few of the use cases where XML encryption can be used consists of transferring sensitive documents on the digital media or complex workflows.
+
+Useful links:
+* [http://www.w3.org/TR/xmlenc-core/| XML Specification]
+* [http://www.ibm.com/developerworks/xml/library/x-encrypt/ An article from IBM developer works, part I]
+* [http://www.ibm.com/developerworks/library/x-encrypt2/ An article from IBM developer works, part II]
+
+==== XML Digital Signature ====
+The XML digital signature standard is a specification from W3C for signing any type of documents. The advantage of XML digital signature specifications over the alternatives such as as PKCS#7, CMS and pretty good privacy includes: 1) XML signature can be used to sign the selected portion of the XML document; and 2) different set lements in an XML document could be signed by different parties. There are three types of XML signatures: 1) enveloping signature, where the signature envelops the data to be signed; 2) enveloped signature, the signed XML document contains the signature as an element; and 3) detached signatures, the signed content is external to the signature element and is usually identified through an URI.
+
+Useful links:
+* [http://www.w3.org/TR/xmldsig-core/ XML Digital Signature specification ]
+* [http://msdn.microsoft.com/en-us/library/ms996502.aspx An article of Microsoft about Digital Signature ]
+
+==== XAdES (XML Advanced Electronic Signatures) ====
+
+XAdES is a specification from W3C. It basically extends the XML-Signature specification in order to support non-repudiation in accordance with the European "Directive 1999/93/EC of the European Parliament and of the Council of 13 December 1999 on a Community framework for electronic signatures". It basically six additional profiles as an extension to XML digital signature. The profiles are : XAdES, XAdES-T, XAdES-C, XAdES-X, XAdES-X-L and XAdES-A. Additional information about these profiles can be found at [http://www.w3.org/TR/XAdES/].
+
+==== IHE DSG ====
+
+IHE Document Digital Signature descirbes a standard way of applying XAdES for signing 
+medical documents. This is usally used in conjuntion with the IHE XDS suit of protocols however it could also be used as a stand alone. Currently, signatures are limited
+to by-reference signatures, where the signature is a reference to the whole document.
+
+==== Web Services (WS) Security ====
+The  Web Services Security (WS-Security) standard is a specification from OASIS (Organization for the Advancement of Structured Information Standards) in order to secure SOAP based web-services. The focus of this standard is on securing SOAP (Simple Object Access Protocol) messages between the two communicating SOAP nodes.  The communication between two SOAP nodes may also consists of consists of intermediaries, who may not be fully trusted. WS-Security provides message level confidentiality, integrity and non-repudiation of origin through the use of the XML-Encryption and XML-Signatures standards. The specification also specifies how to bind a security token (e.g. SAML token) with a SOAP message. The security features provided by WS-Security framework are not persistent in contrast to the direct use of the XML-Encryption and Signatures standards. This is due to the fact that the security context is being valid for the particular transaction and vanishes once the transaction is completed. This is akin to TLS. 
+WS-Security framework is very flexible and supports a number of symmmetric and assymmetric algorithms and security tokens such as X.509 certificates, username and password tokens, Kerberos tickets, SAML tokens, etc. In order to achieve advance security features, other OASIS standards could be used on the top of WS-Security such as WS-SecureConversation, WS-Trust, WS-Federation, WS-Privacy etc.
+
+Disadavantages of WS-Security includes 1:) cumbersome to configure, 2) supplements a lot of metadata to the SOAP message and 3) processing overhead due to XML encryption and signature standards.
+
+==== WS-Trust ====
+
+In order to manage security tokens and brokering trust relatioships in the context of WS-Security framework, WS-Trust could be used which is a specification from OASIS. It provides a framework for requesting, issuing, renewing and validating security tokens e.g. SAML token, X.509 certificate, Kerberos token and establishing and managing trust relationships in the distributed business environments.
+
+=== Privacy & security in Amigo ===
+
+The security architecture of Amigo specifically targets the networked home environment (Amigo Project, 2005). The Security & Privacy Service provides an interface to mechanisms for authentication and authorization. These mechanisms are based on the Kerberos5 mechanism and are provided by the authentication service and the authorization service that are part of the Base Middleware.
+
+Devices and users can authenticate themselves to the authentication service, which will then provide them with a security token, which has a similar function as the ticket-granting-ticket from Kerberos.
+
+This token can from then on be used throughout a session to request access to all kinds of services at the authorization service. With this mechanism, Amigo provides a Single-Sign-On (SSO) mechanism for users and devices.
+
+The authorization service makes an access control decision and either grants or denies the user or device access to a service. Access is granted by providing a service-specific token, also known as an authorization token. The authorization services implements Role Based Access Control (RBAC). Users and devices have roles, which in turn have privileges to access certain resources.
+
+These roles and permissions are chosen in such a way that they can be understood by Amigo users, so that no expert knowledge is required to maintain the RBAC policies.
+To further enhance this RBAC mechanism, the Amigo project has developed a framework for making the access control policies context aware (Amigo Project, 2008). Their CAPriCE (Context Aware Privacy preferences Collection and Enforcement) Framework is basically an extension of the XACML6 standard. The context awareness that they added consists of two aspects.
+
+First, the context of the situation in which an access request occurs is taken into account while making the access control decision. This way it is possible to model the situation where a medical professional is only allowed access to personal information if a sensor at the client‟s house has detected a medical emergency. As long as there is no emergency, the personal data is not accessible.
+
+Second, the CAPriCE framework allows policies to capture the precision of the context to which a user or device is granted access. This allows privacy sensitive information like someone‟s current location to be presented in a detailed way when necessary, but in a restricted, privacy preserving, way otherwise. For instance, when no emergency is detected, a medical professional can see whether his client is at home or not, but cannot see in which room the client is. When there is an emergency, the location info is provided with more detail, such that the medical professional can see in which room the client is.
+
+Apart from access control through authentication and authorization, Amigo identifies the need for mechanisms for providing confidentiality and integrity of data that is being transferred. The need for such mechanisms is decided by communication endpoints, and therefore the Amigo framework does not provide these mechanisms itself. The reference architecture suggests some candidates: SSL/TLS7 and WS-Security8. Key distribution for such solutions can be supported by the authentication service and the security tokens.
+
+=== Privacy & security in GENESYS ===
+
+Security mechanisms in the GENESYS reference architecture template are spread over several levels (Obermaisser & Kopetz, 2009). By design, components can only communicate through the message passing mechanisms provided by the core services. This provides a clear separation of components.
+
+Tamper resistant hardware identification is part of the Core Services. Tamper resistance in this case is defined as resistant against changing a chip‟s hardware identification without destroying the chip itself.
+
+An extensive list of security services is found on the level of Optional Services, these services are provided by a security component, which could implement them in software, but if a higher level of security is required, a tamper resistant hardware solution could be used as well. The services such a component provides consist of: 
+
+Secure Key Management, which provides encrypted storage and transfer of key material. 
+
+Root key that is used for encrypting other keys is stored in a secure, tamper resistant place that only the Key Management service can access. 
+
+Encryption and Decryption, which provides mechanisms for encrypting and decrypting messages passed from one component to another. 
+
+Random Number Generation, which provides the random numbers required for instance for key generation. 
+
+Service Authentication, which governs the registration of new services. 
+
+Secure Boot Service, which performs authentication and integrity checks on downloaded code before it is executed on a component. 
+
+Service Access Control, which involves granting and controlling access rights to use a particular service.
+
+Furthermore, on the level of Domain Specific Services, the following privacy related services are mentioned: 
+
+Identity Management, which manages the user accounts of a system (including aliases and groups) and takes care of verification (authentication) of physical users and linking them to a user account. 
+
+Trust Management, which links both services and users to a trust level by providing and verifying trust tokens. 
+
+Privacy Protection, which provides anonymity by allowing services to check the trust level of a user while hiding privacy sensitive information about the identity of a user. Furthermore it provides a mechanism to only grant access to personal information with consent of the owner.
+
+=== Privacy & security in MPOWER ===
+
+The most important functionality that the security services in the set of MPOWER Middleware Services provide is access control. The access control system consists of mechanisms for managing users, roles and access policies as well as authentication mechanisms. These mechanisms are spread out over several components. Security tokens are used to grant access to a service. One of the components of the security services takes care of managing these tokens.
+
+Two authentication methods are implemented in the set of services delivered by the project: password based and digital signature based login. The latter uses the Public Key Infrastructure (PKI) component from the set of security services. This PKI component is also used by mechanisms for secure communication and secure storage, which use encryption techniques provided by an encryption service.
+
+The security services provide an audit component as well. Services can contact it to store and retrieve audit logs. ''Image with all security services available''
+
+=== Privacy & security in OASIS ===
+
+The Trust & Security Framework (TSF) module that is a part of the OASIS platform mainly performs user authentication. According to the component specification it also takes care of authorization. The document does however not describe any authorization mechanism.
+The authentication mechanism provides a session ID to a user after verifying the user‟s credentials (username and password). The session ID uniquely identifies the user and the device which requested authentication. To support this, the TSF module also takes care of the management of all user accounts, by providing mechanisms for registering new user accounts and for editing or removing the profile of existing users (OASIS Project, 2010).
+
+=== Privacy & security in PERSONA ===
+
+In early phases of the project the
+need for a “Privacy-Aware Identity
+and Security Manager” was
+identified (PERSONA Project,
+2008), but at the moment only a
+very limited set of security
+mechanisms is provided. These
+mechanisms deal only with user
+identification, component-level
+authentication and access control
+and secure communication.
+User identification is achieved by
+including the user-ID in messages
+and calls, based on this ID, the component that receives a message or service request itself
+needs to make access control decisions. The forwarding of a user-ID from component to
+component is supposedly done in a reliable way, however it is unknown which techniques are
+used to achieve that reliability.
+
+System administrators manually install shared keys inside components that need to communicate
+in a secure way. In this way, components that have the shared key are authorized to
+communicate with each other. Also by being able to decrypt communication a component can
+show its authenticity.
+Administrators can also define security policies on the busses, defining which components can
+take on which roles on which busses and also defining the allowed or disallowed communication
+partners of each component.
+
+=== Privacy & security in SOPRANO ===
+
+No explicit information on security & privacy features available, however OSGi does provide an optional security layer, which is based on the Java 2 Security Architecture. In short, this provides mechanisms for secure service deployment and code based access control. The first of which prevents unwanted services to be connected to the system and code based access control can be used to restrict communication between services
+
+=== Open requirements in PERSONA ===
+
+==== PERSONA Middleware security overview ====
+
+The security mechanisms deal only with 
+* User identification 
+* Component-level authentication
+* Access control
+* Secure communication. 
+
+User identification is achieved by including the user-ID in messages and calls, based on this ID, the component that receives a message or service request itself needs to make access control decisions. The forwarding of a user-ID from component to component is supposedly done in a reliable way, however it is unknown which techniques are used to achieve that reliability.
+
+System administrators '''manually install shared keys''' inside components that need to communicate in a secure way. In this way, components that have the shared key can communicate each other safely. Also, authentication is guarantee by embedded shared secret.
+Administrators can also define security policies on the busses, defining which components can take on which roles on which buses, and also defining the allowed or disallowed communication partners of each component.
+
+==== Partially satisfied requirements ====
+
+* R1. Confidentiality
+*: No references are provided.
+*: We have to assume that confidentiality is not considered.
+* R2. Integrity
+*: Data integrity is partially guaranteed by encrypted communication
+* R3. Non-repudiation
+*: Shared secrets do not guarantee at all non-repudiation
+* R4. Privacy
+*: Privacy can be considered partially satisfied by the fact that bus communication is encrypted using shared keys. 
+*: Major issues may arise if hardware constraint devices will be used.
+*: No references to the end-user applications requirements are provided.
+
+==== Technical requirements satisfaction ====
+
+None of the technical requirements is completely fulfilled.
+A preliminary implementation gives access to a few security primitives; a low level of security is guaranteed by symmetric key encryption.
+
+=== CMS implementation projects and licenses (till 2011.05)===
+''CMS (Cryptographic Message Syntax)'' is an encapsulation syntax for data protection, derived from PKCS #7 (Public Key Cryptography Standards for digitally signed messages) version 1.5. It is used to digitally sign, digest, encrypt or authenticate arbitrary message content. The values and formats of CMS are generated using ASN.1( Abstract Syntax Notation), encoded in BER(Basic Encoding Rules) .The latest version of CMS is RFC 5652 (2009). It supports six content types and four KEK (key-encryption key) techniques which are used to encrypt CEK (Content Encryption Key). The contents types are data, signed-data, enveloped data, digested-data, encrypted-data and authenticated-data. The KEK used are key transport, key agreement, previously distributed symmetric and password-based keys. It also has extension mechanisms to support new key management schemes, additional certificate formats and revocation status information formats without further changes to the CMS.
+ 
+''S/MIME (Secure/Multipurpose Internet Mail Extensions)'' develops a way to send and receive MIME data securely. The latest version is RFC 5751 (2010) with S/MIME v3.2. It originally used PKCS #7 secure message format. As PKCS #7 changed to CMS, it uses the specification of CMS to provide digital signature, encryption and compression of data.  
+
+For the implementation of CMS and S/MIME specifications, main projects are listed in tables below. They are developed in Java or in C/C++. Some are for general usage and some are specific for smart card. Two commercial products from Oracle and D.I. Management Services Pty Limited (Australia) are also introduced.
+
+{|class="wikitable" style="width:80%;text-align:left"
+|-
+!width="120"|Project name 
+!Bouncy Castel Crypto API
+|-bgcolor="#DDFFDD"
+|-
+|Language   ||Java
+|-
+|Description    ||This project provides package of Java implementation of cryptography API in Java with a provider for the JCE and JCA, and a library for reading and writing encoded ASN.1 objects for : 1). X.509 certificates and PKCS12. 2).S/MIME and CMS (PKCS7). 3). OCSP(RFC 2560). 4). TSP(RFC 3161). 5). OpenPGP(RFC 2440). 
+|-
+|Provider   ||The Legion Of The Bouncy Castle
+|-
+|License    ||The Legion Of The Bouncy Castle (a license based on the MIT X Consortium license)
+|-
+|Open source    ||Yes
+|-
+|Website    ||http://www.bouncycastle.org/documentation.html
+|-
+|Binary link    ||http://www.bouncycastle.org/latest_releases.html
+|-
+|Availability   ||Active, latest version 1.46 – Feb,2011
+|-
+|Pros           ||+ Handle both S/MIME and CMS content types
++ BC provider interface is a JCE compliant provider that the actual provider used can be selected at run time 
+|-
+|Cons           ||
+|}
+
+
+{|class="wikitable" style="width:80%;text-align:left"
+!width="120"|Project name 
+!Openssl
+|-
+|Language   ||C/C++
+|-
+|Description    ||This project developed the implementation for Secure Sockets Layer (SSL v2 and v3), Transport Layer Security (TLS v1) protocols and the general purpose cryptography library. The cms command handles S/MIME v3.1 mail. It can encrypt, decrypt, sign and verify, compress and uncompress S/MIME messages.
+|-
+|Provider   ||The OpenSSL Project
+|-
+|License    ||The OpenSSL Project
+|-
+|Open source    ||Yes
+|-
+|Website    ||http://www.openssl.org/docs/apps/cms.html#
+|-
+|Binary link    ||http://www.openssl.org/related/binaries.html
+|-
+|Availability   ||Active, latest version 1.0.0d - Feb,2011
+|-
+|Pros           ||
+|-
+|Cons           ||-Only handles S/MIME 
+|-
+|}
+
+
+{|class="wikitable" style="width:80%;text-align:left"
+!width="120"|Project name 
+!SignServer
+|-
+|Language   ||Java
+|-
+|Description    ||SignServer is an application framework performing cryptographic operations for other applications. The CMS signer in this project can sign arbitrary data and produces a CMS (RFC 3852 version) SignedData structure in binary format. It uses Bouncy Castel as dependency. 
+|-
+|Provider   ||SignServer team
+|-
+|License    ||LGPL V2.1
+|-
+|Open source    ||Yes
+|-
+|Website    ||http://signserver.org/manual/plugins.html#CMS Signer
+|-
+|Binary link    ||http://signserver.org/download.html
+|-
+|Availability   ||active, latest version 3.1.4 -Jul,2010 
+|-
+|Pros           ||
+|-  
+|Cons           ||-Only SignedData is available
+|}
+
+
+{|class="wikitable" style="width:80%;text-align:left"
+!width="120"|Project name 
+!Cryptlib
+|-
+|Language   ||C/C++, Java
+|-
+|Description    ||Cryptlib provides implementations of complete security services such as S/MIME and PGP/OpenPGP secure enveloping, SSL/TLS and SSH secure sessions, CA services such as CMP, SCEP, RTCS, and OCSP, and other security operations such as secure timestamping.
+|-
+|Provider   ||Peter Gutmann
+|-
+|License    ||dual license(GPL-compatible license & cryptlib commercial license)
+|-
+|Open source    ||Yes
+|-
+|Website    ||http://www.cs.auckland.ac.nz/~pgut001/cryptlib/
+|-
+|Binary link    ||
+|-  
+|Availability   ||Active, latest version 3.4.0 – 2010
+|-
+|Pros           ||
+|-  
+|Cons           ||-Only S/MIME is available
+|-
+|}
+
+
+{|class="wikitable" style="width:80%;text-align:left"
+!width="120"|Project name 
+!SATSA-PKI
+|-
+|Language   ||Java
+|-
+|Description    ||The SATSA-PKI Optional Package is included in the JSR-177 API (Security and Trust Services API for J2METM) package. It aims to generate formatted signature for MIDP(mobile information device profile )
+|-
+|Provider   ||Sun Microsystems
+|-
+|License    ||Sun Microsystems,Copyright: Eric Young
+|-
+|Open source    ||Yes
+|-
+|Website    ||http://java.sun.com/j2me/docs/satsa-dg/pki.html
+http://www.j2megame.org/j2meapi/JSR_177_Security_and_Trust_Services_API_1_0_1/javax/microedition/securityservice/package-summary.html
+|-
+|Binary link    ||http://java.sun.com/products/satsa/
+|-
+|Availability   ||No update, Version 1.0-Aug,2006
+|-
+|Pros           ||
+|-  
+|Cons           ||
+|}
+
+
+{|class="wikitable" style="width:80%;text-align:left"
+!width="120"|Project name 
+!Smart Card Scripting Environment for Eclipse (SSE4E)
+|-
+|Language   ||Java
+|-
+|Description    ||Provide function for content type - signed-data in smart card application.
+|-
+|Provider   ||CardContact Software & System Consulting, Minden, Germany
+|-
+|License    ||GNU General Public License version 2
+|-
+|Open source    ||Yes
+|-
+|Website    ||http://www.openscdp.org/sse4e/index.html
+|-
+|Binary link    ||
+|-
+|Availability   ||Beta version – 2010
+|-
+|Pros           ||
+|-
+|Cons           ||
+|}
+
+
+{|class="wikitable" style="width:80%;text-align:left"
+!width="120"|Project name 
+!Oracle CMS
+|-
+|Language   ||Java
+|-
+|Description    ||This project is Included in Oracle Security Developer Tools. The Oracle CMS is based on the first version of CMS (RFC 2630), and develops a Java API with extensive set of tools providing the function of reading and writing CMS objects, and developing secure message envelopes. 
+|-
+|Provider   ||Oracle
+|-
+|License    ||Oracle
+|-
+|Open source    ||No
+|-
+|Website    ||http://download.oracle.com/docs/cd/B14099_19/idmanage.1012/b15975/cms.htm
+http://download.oracle.com/docs/cd/B14099_19/idmanage.1012/b15564/index.html
+|-
+|Binary link    ||
+|-
+|Availability   ||No update, version 11.1.1 – Oct, 2009
+|-
+|Pros           ||
+|-
+|Cons           ||- Without password-based key management extension in RFC 3369
+|}
+
+
+{|class="wikitable" |bgcolor="#DDFFDD" style="width:80%;text-align:left"
+!width="120"|Project name 
+!CryptoSys PKI toolkit
+|-
+|Language   ||C/C++
+|-
+|Description    ||This project provides an interface to public key cryptography functions from Visual Basic. It can create enveloped-data and 
+signed-data CMS objects, which can be used in S/MIME email messages and verifying the digital signature. 
+|-
+|Provider   ||D.I. Management Services Pty Limited
+|-
+|License    ||D.I. Management Services Pty Limited
+|-
+|Open source    ||No
+|-
+|Website    ||http://www.cryptosys.net/pki/
+|-
+|Binary link    ||
+|-
+|Availability   ||Active, latest version 3.6 – Aug, 2010
+|-
+|Pros           ||
+|- 
+|Cons           ||
+|}
+
+== Adoption of technologies ==
+
+=== CMS implementation projects ===
+After comparison, the Bouncy Castel Crypto API provides the most complete implementations in Java for CMS and S/MIME specifications and was therefore chosen to be used in universAAL.
+
+=== The encryption mechanisms from PERSONA ===
+In PERSONA inter-component communication is done by sending messages by the peers. Every message sent between components on the same peer or residing on different peers, is encrypted with symmetric key shared between the peers during installation. This encryption mechanism was adopted in universAAL. The encryption is done in ''org.universAAL.middleware.sodapop.impl.CryptUtil'', by using DES/ECB/PKCS5Padding transformation (symmetic keys). Java Cryptographic Extension is used, concretely ''org.bouncycastle.jce.provider.BouncyCastleProvider''.
+
+Each message contains a universally unique ID.
+
+'''Encryption''': in ''org.universAAL.middleware.sodapop.impl.SodaPopImpl.propagateMessage()'' -> ''org.universAAL.middleware.sodapop.impl.CryptUtil.encrypt()'' is called .
+
+'''Decryption''': in ''org.universAAL.middleware.sodapop.impl.SodaPopImpl.processBusMessage()'' ->
+''org.universAAL.middleware.sodapop.impl.CryptUtil.decrypt()'' is called .
+
+The decrypted string is passed as a parameter to ''org.universAAL.middleware.sodapop.msg.Message'' constructor. If the decrypted string is not in valid format, an exception is thrown by the Message constructor, which is caught in ''SodaPopImpl.processBusMessage()'' and a warning log message is issued.
+
+The problems with the current mechanisms:
+# No prevention of reply attack - the same message can be sent several times. There is no check that the message with the same ID has been already received
+# There is no signing of messages
+# The usage of encryption does not use XML encryption. The question is - should existing XML parsers and existing XML encryption libraries be used here? Performance drawbacks ?
+# A question to cryptography experts: All the messages have a constant XML envelope such as the following. Can this constant format be vulnerable to decryption attacks ?
+<pre>
+<![CDATA[
+<sodapop:Message>
+<sodapop:id> </sodapop:id>
+<sodapop:type> </sodapop:type> 
+<sodapop:content> The payload of the message </sodapop:content>
+</sodapop:Message>
+]]>
+</pre>
+
+Please note, that the middleware was refactored; the encryption is now done by the Communication Connector.
+
+== References ==
+<references/>
+
+== Chapters ==
+
+*[[Home|Introduction to the Security Expert Group]]
+*[[General_Design_Decisions_from_Consolidation_Process|General Design Decisions from Consolidation Process]]
+*[[Main_tasks_in_the_development_plan|Main tasks in the development plan]]
+*[[User Authentication and Session Management|User Authentication and Session Management]]
