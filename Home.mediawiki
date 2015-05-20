@@ -2,11 +2,11 @@
 << prev
 </span> <span style="font-size: medium"> | 
 ['''1''']
-[[General_Design_Decisions_from_Consolidation_Process|2]] 
-[[Main_tasks_in_the_development_plan|3]] 
+[[General Design Decisions from Consolidation Process|2]] 
+[[Main tasks in the development plan|3]] 
 [[User Authentication and Session Management|4]] 
 | </span> <span style="font-size: small"> 
-[[General_Design_Decisions_from_Consolidation_Process|next >>]]</span>
+[[General Design Decisions from Consolidation Process|next >>]]</span>
 
 <p align="right">[{{fullurl:{{FULLPAGENAMEE}}|action=pdfbook}} Download security wiki pages as a PDF book]</p> 
 
@@ -109,6 +109,6 @@ The following requirements are related to this expert group. More information ab
 == Chapters==
 
 *[[Home|Introduction to the Security Expert Group]]
-*[[General_Design_Decisions_from_Consolidation_Process|General Design Decisions from Consolidation Process]]
-*[[Main_tasks_in_the_development_plan|Main tasks in the development plan]]
+*[[General Design Decisions from Consolidation Process|General Design Decisions from Consolidation Process]]
+*[[Main tasks in the development plan|Main tasks in the development plan]]
 *[[User Authentication and Session Management|User Authentication and Session Management]]
