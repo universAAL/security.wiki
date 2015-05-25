@@ -8,7 +8,7 @@
 | </span> <span style="font-size: small"> 
 next >> </span>
 
-<p align="right">[{{fullurl:{{FULLPAGENAMEE}}|action=pdfbook}} Download security wiki pages as a PDF book]</p> 
+ 
 
 
 
