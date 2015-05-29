@@ -20,7 +20,7 @@
 
 === Mitigation of integrity threats ===
 
-{| class="uaal_table" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | Threats
 ! align="left" bgcolor="#DDDDDD" | Security mechanisms for mitigation 
 |-
@@ -87,7 +87,7 @@ That means that Bob has to query Alice for her latest timestamp and sequence num
 
 === Mitigation of confidentiality threats ===
 
-{| class="uaal_table" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | Threats
 ! align="left" bgcolor="#DDDDDD" | Security mechanisms for mitigation 
 |-

@@ -81,28 +81,28 @@ The following artefacts have been implemented:
 ===Black box description===
 This artifact provides means for authenticating users, by providing callers a simple interface to authenticate users, specially dealing with the two-step authentication for secure transmission of the credentials.
 ===Bundles===
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''UserPassword Client Library''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+|  Maven artefact
 | org.universAAL.security / security.authenticator.userPassword.client
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi bundle
+|  OSGi bundle
 | wrap:mvn:org.universAAL.security/security.authenticator.userPassword.client/x.y.0/
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| [http://forge.universaal.org/svn/uaalsecurity/trunk/security.authenticator.userPassword.client ''<svn>''/uaalsecurity/trunk/security.authenticator.userPassword.client]
+|  SVN Address
+| [http://forge.universaal.org/svn/uaalsecurity/trunk/security.authenticator.userPassword.client ''&lt;svn&gt;''/uaalsecurity/trunk/security.authenticator.userPassword.client]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
+|  Continuous Integration
 | [http://depot.universaal.org/hudson/job/security/org.universAAL.security$security.authenticator.userPassword.client/ ''<ci-sec>''/org.universAAL.security$security.authenticator.userPassword.client/]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+|  Javadoc
 | [http://depot.universaal.org/hudson/job/security/site/security.authenticator.userPassword.client/apidocs/index.html ''<ci-sec>''/org.universAAL.security$security.authenticator.userPassword.client/javadoc]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+|  Maven Release Repository
 | [http://depot.universaal.org/maven-repo/releases/org/universAAL/security/security.authenticator.userPassword.client/ ''<maven-release-sec>''/security.authenticator.userPassword.client]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+|  Maven Snapshot Repository
 | [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/security/security.authenticator.userPassword.client/ ''<maven-snapshots-sec>''/security.authenticator.userPassword.client]
 |-
 |}
@@ -126,28 +126,28 @@ All Implementation is done by Fh-IGD.
 ===Black box description===
 This artefact provides means for authenticating users with username and password according to data stored in CHe.
 ===Bundles===
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''Profile Authenticator''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+|  Maven artefact
 | org.universAAL.security / security.authenticator.profile
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+|  OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.security/security.authenticator.profile/x.y.0/composite
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| [http://forge.universaal.org/svn/uaalsecurity/trunk/security.authenticator.profile''<svn>''/uaalsecurity/trunk/security.authenticator.profile]
+|  SVN Address
+| [http://forge.universaal.org/svn/uaalsecurity/trunk/security.authenticator.profile''&lt;svn&gt;''/uaalsecurity/trunk/security.authenticator.profile]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
+|  Continuous Integration
 | [http://depot.universaal.org/hudson/job/security/org.universAAL.security$security.authenticator.profile/ ''<ci-sec>''/org.universAAL.security$security.authenticator.profile/]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+|  Javadoc
 | [http://depot.universaal.org/hudson/job/security/site/security.authenticator.profile/apidocs/index.html ''<ci-sec>''/org.universAAL.security$security.authenticator.profile/javadoc]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+|  Maven Release Repository
 | [http://depot.universaal.org/maven-repo/releases/org/universAAL/security/security.authenticator.profile/ ''<maven-release-sec>''/security.authenticator.profile]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+|  Maven Snapshot Repository
 | [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/security/security.authenticator.profile/ ''<maven-snapshots-sec>''/security.authenticator.profile]
 |-
 |}
@@ -184,28 +184,28 @@ All Implementation is done by Fh-IGD.
 ===Black box description===
 This artifact provides means for authenticating users with username and password. '''This artifact is meant for development purposes only and should only be used under controlled environments'''. It always validates the given user.
 ===Bundles===
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''Dummy Authenticator''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+|  Maven artefact
 | org.universAAL.security / security.authenticator.dummy
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+|  OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.security/security.authenticator.dummy/x.y.0/composite
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| [http://forge.universaal.org/svn/uaalsecurity/trunk/security.authenticator.dummy''<svn>''/uaalsecurity/trunk/security.authenticator.dummy]
+|  SVN Address
+| [http://forge.universaal.org/svn/uaalsecurity/trunk/security.authenticator.dummy''&lt;svn&gt;''/uaalsecurity/trunk/security.authenticator.dummy]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
+|  Continuous Integration
 | [http://depot.universaal.org/hudson/job/security/org.universAAL.security$security.authenticator.dummy/ ''<ci-sec>''/org.universAAL.security$security.authenticator.dummy/]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+|  Javadoc
 | [http://depot.universaal.org/hudson/job/security/site/security.authenticator.dummy/apidocs/index.html ''<ci-sec>''/org.universAAL.security$security.authenticator.dummy/javadoc]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+|  Maven Release Repository
 | [http://depot.universaal.org/maven-repo/releases/org/universAAL/security/security.authenticator.dummy/ ''<maven-release-sec>''/security.authenticator.dummy]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+|  Maven Snapshot Repository
 | [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/security/security.authenticator.dummy/ ''<maven-snapshots-sec>''/security.authenticator.dummy]
 |-
 |}
@@ -236,28 +236,28 @@ All Implementation is done by Fh-IGD.
 ===Black box description===
 Sessions conceptually are the validity of an authentication over a location or device at a given moment in time. This artifact is in charge on generating adequate sessions for the users and maintaing them.
 ===Bundles===
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''Session Manager''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+|  Maven artefact
 | org.universAAL.security / security.session.manager
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+|  OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.security/security.session.manager/x.y.0/composite
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| [http://forge.universaal.org/svn/uaalsecurity/trunk/security.session.manager''<svn>''/uaalsecurity/trunk/security.session.manager]
+|  SVN Address
+| [http://forge.universaal.org/svn/uaalsecurity/trunk/security.session.manager''&lt;svn&gt;''/uaalsecurity/trunk/security.session.manager]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
+|  Continuous Integration
 | [http://depot.universaal.org/hudson/job/security/org.universAAL.security$security.session.manager/ ''<ci-sec>''/org.universAAL.security$security.session.manager/]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+|  Javadoc
 | [http://depot.universaal.org/hudson/job/security/site/security.session.manager/apidocs/index.html ''<ci-sec>''/org.universAAL.security$security.session.manager/javadoc]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+|  Maven Release Repository
 | [http://depot.universaal.org/maven-repo/releases/org/universAAL/security/security.session.manager/ ''<maven-release-sec>''/security.session.manager]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+|  Maven Snapshot Repository
 | [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/security/security.session.manager/ ''<maven-snapshots-sec>''/security.session.manager]
 |-
 |}
