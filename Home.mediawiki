@@ -1,36 +1,12 @@
-<span style="font-size: small">
-<< prev
-</span> <span style="font-size: medium"> | 
-['''1''']
-[[General Design Decisions from Consolidation Process|2]] 
-[[Main tasks in the development plan|3]] 
-[[User Authentication and Session Management|4]] 
-| </span> <span style="font-size: small"> 
-[[General Design Decisions from Consolidation Process|next >>]]</span>
-
- 
-
-
-
-<font size="6">Introduction to the Security Expert Group</font>
-
-
-
-== ID Card ==
+The main goal of the '''security and privacy-awareness''' group is about to identify security threats in Ambient Assisted Living (AAL) scenarios and proposing solutions to them. AAL scenarios are characterized by functionalities which have intrinsic threats and security issues.
 
 {| class="uaal_project_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" colspan="2" | Expert Group: ''Security''
+! align="left" bgcolor="#DDDDDD" colspan="2" | Links of Interest
 |-
-| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Forge Project Home
+| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | GForge Project
 | http://forge.universaal.org/gf/project/uaalsecurity/
 |-
-| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | SVN Root Repository
-| http://forge.universaal.org/svn/uaalsecurity/
-|-
-| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Wiki Home
-| http://forge.universaal.org/wiki/Home
-|-
-| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Tracker Home
+| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Issue Tracker
 | http://forge.universaal.org/gf/project/uaalsecurity/tracker/
 |-
 | class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Forums
@@ -50,31 +26,20 @@
 |}
 
 ==Definition==
-
-The main goal of the '''security and privacy-awareness''' expert group is about to identify security threats in Ambient Assisted Living (AAL) scenarios and proposing solutions to them.
-
-''AAL scenarios are characterized by functionalities which have intrinsic threats and security issues.''
-
 We identify three main features that characterize all the AAL scenarios, and must be taken into account in the security engineering of the “perfect” solution.
 
-#''Dynamism''
-#: AAL Components must adapt to hardware and software dynamic changes. 
-#''Heterogeneity''
-#: Several computing and communication devices with different security constraints
-#: Heterogeneous data with different security requirements.
-#''Supervision''
+*''Dynamism'': AAL Components must adapt to hardware and software dynamic changes. 
+*''Heterogeneity'': Several computing and communication devices with different security constraints. Heterogeneous data with different security requirements.
+*''Supervision''
 
 The security group is going to identify the major threats in the AAL scenarios: user privacy and system attacks.
  
-#''User privacy''
-#: The disclosure of health details, personal preferences, habits and lifestyle, can easily lead to discrimination, blackmailing and problems in human relations.
-#: Data-mining issues, for example the possibility of a retailer being able to monitor the shopping behavior of customers can not only lead to an optimized supply chain, it may also be the basis of the “transparent customer” who can be manipulated and controlled.
-#''Identity theft''
-#: Identity theft is the act of obtaining identity information without the concerned person’s consent and for future activities criminal or not (intent). The more widely personal information becomes available, the greater is the risk of it being stolen by malicious persons and being used for fraud and other illegal activities.
-#''Malicious attacks''
-#:The term “malicious attack” subsumes a number of ways in which people attempt to access or damage a computer, mobile phone or other device. Such attacks can take many forms, can be active or passive. An active attack is a deliberate alteration or destruction of data or creation of false data. A passive attack consists of unauthorized monitoring, but not alteration or destruction of data (e.g., wiretapping).
+*''User privacy'': The disclosure of health details, personal preferences, habits and lifestyle, can easily lead to discrimination, blackmailing and problems in human relations. Data-mining issues, for example the possibility of a retailer being able to monitor the shopping behavior of customers can not only lead to an optimized supply chain, it may also be the basis of the “transparent customer” who can be manipulated and controlled.
+*''Identity theft'': Identity theft is the act of obtaining identity information without the concerned person’s consent and for future activities criminal or not (intent). The more widely personal information becomes available, the greater is the risk of it being stolen by malicious persons and being used for fraud and other illegal activities.
+*''Malicious attacks'': The term “malicious attack” subsumes a number of ways in which people attempt to access or damage a computer, mobile phone or other device. Such attacks can take many forms, can be active or passive. An active attack is a deliberate alteration or destruction of data or creation of false data. A passive attack consists of unauthorized monitoring, but not alteration or destruction of data (e.g., wiretapping).
 
-== Relationship to the Concrete Architecture ==
+<!--
+__ Relationship to the Concrete Architecture __
 
 This group covers one vertical building block of the architecture. The following figure represents which building block is related to the security expert group (the highlighted one).
 
@@ -84,7 +49,7 @@ The following abstract building block from the System Decomposition Model in the
     
 [[https://raw.githubusercontent.com/wiki/universAAL/security/ArchSecurityBB.png|120px]]
 
-==Concerns & Requirements==
+__Concerns & Requirements__
 
 The following requirements are related to this expert group. More information about the requirements can be found in [http://www.universaal.org/index.php?option=com_content&view=article&id=66&Itemid=15 D1.2-D].
 
@@ -105,10 +70,4 @@ The following requirements are related to this expert group. More information ab
 * '''RC2_TR10''' ''Privacy protection:'' Mechanisms to prevent unauthorized profiling shall be provided to prevent leaking of information about who is using which service or leaking information between services.
 * '''RC2_TR11''' ''Service availability:'' Mechanisms to prevent malicious attackers and Denial-of-Service attacks shall be provided.
 * '''RC2_TR12''' ''Authentication and authorization in the multi-user settings:'' Entities shall be authenticated and authorized in the multi-user settings.
-
-== Chapters==
-
-*[[Home|Introduction to the Security Expert Group]]
-*[[General Design Decisions from Consolidation Process|General Design Decisions from Consolidation Process]]
-*[[Main tasks in the development plan|Main tasks in the development plan]]
-*[[User Authentication and Session Management|User Authentication and Session Management]]
+-->
