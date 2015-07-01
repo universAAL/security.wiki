@@ -2,17 +2,30 @@
 This component deals with the authentication of users with different authentication mechanisms (e.g. username/password or fingerprint) and Session Management for users in an AAL Space.
 
 ===Features===
+* Easy interface for authenticating user by means of user password credentials.
+* Two-step authentication: first ask for password digest to be used; then performs full username/password credentials authentication request, with password properly encrypted
+* Verify username/password against the CHe database.
+* Handles authentication events and manages sessions
 
 ===Artifacts===
-The following artefacts have been implemented:
-* Access Libraries Implementation
-** ''UserPassword Client Library'': API to simplify authentication of a user.
-* Authorization Implementations
-** ''Profile Authenticator'': authenticates users by querying data stored in CHe.
-** ''Dummy Authenticator'': authenticates users by always returning true (only used for tests).
-* Session Management Implementation
-** ''Session Manager'': handles authentication events and manages sessions.
+The following Maven artifacts, bundles and libraries from the Security repository have been implemented.
+* [https://github.com/universAAL/security/tree/master/security.authenticator.userPassword.client org.universAAL.security/'''security.authenticator.userPassword.client''']: UserPassword Client Library, this artifact provides means for authenticating users, by providing callers a simple interface to authenticate users, specially dealing with the two-step authentication for secure transmission of the credentials.
+*[https://github.com/universAAL/security/tree/master/security.authenticator.profile org.universAAL.security/'''security.authenticator.profile''']: Profile Authenticator, this artefact provides means for authenticating users with username and password according to data stored in CHe.
+*[https://github.com/universAAL/security/tree/master/security.authenticator.dummy org.universAAL.security/'''security.authenticator.dummy''']: Dummy Authenticator, This artifact provides means for authenticating users with username and password. '''This artifact is meant for development purposes only and should only be used under controlled environments'''. It always validates the given user.
+* [https://github.com/universAAL/security/tree/master/security.session.manager org.universAAL.security/'''security.session.manager''']: Session Manager, Sessions conceptually are the validity of an authentication over a location or device at a given moment in time. This artifact is in charge on generating adequate sessions for the users and maintaining them.
+
 ==Installation==
+To include all the security authentication managers implemented you have to install the following bundles in OSGi:
+*...Middleware bundles...
+*org.universAAL.ontology/ont.phWorld/x.y.z
+*org.universAAL.ontology/ont.che/x.y.z
+*org.universAAL.ontology/ont.profile/x.y.z
+*org.universAAL.ontology/ont.security/x.y.z
+*org.universAAL.security/security.session.manager/x.y.z
+*org.universAAL.security/security.authenticator.userPassword.client/x.y.z (Not a bundle, use ''wrap:'' prefix)
+*org.universAAL.security/security.authenticator.profile/x.y.z
+
+You can swap the ''security.authenticator.profile'' for the ''security.authenticator.dummy'' for testing purposes (always validates authentication). The following Karaf features are available in the Security repository for easier installation: ''uAAL-Security.Authenticator.UserPassword.Client'', ''uAAL-Security.Authenticator.Profile'', ''uAAL-Security.Authenticator.Dummy''
 
 ==Configuration==
 
@@ -82,16 +95,16 @@ ___Bundles___
 | [http://forge.universaal.org/svn/uaalsecurity/trunk/security.authenticator.userPassword.client ''&lt;svn&gt;''/uaalsecurity/trunk/security.authenticator.userPassword.client]
 |-
 |  Continuous Integration
-| [http://depot.universaal.org/hudson/job/security/org.universAAL.security$security.authenticator.userPassword.client/ ''<ci-sec>''/org.universAAL.security$security.authenticator.userPassword.client/]
+| [http://depot.universaal.org/hudson/job/security/org.universAAL.security$security.authenticator.userPassword.client/ ''{ci-sec}''/org.universAAL.security$security.authenticator.userPassword.client/]
 |-
 |  Javadoc
-| [http://depot.universaal.org/hudson/job/security/site/security.authenticator.userPassword.client/apidocs/index.html ''<ci-sec>''/org.universAAL.security$security.authenticator.userPassword.client/javadoc]
+| [http://depot.universaal.org/hudson/job/security/site/security.authenticator.userPassword.client/apidocs/index.html ''{ci-sec}''/org.universAAL.security$security.authenticator.userPassword.client/javadoc]
 |-
 |  Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/security/security.authenticator.userPassword.client/ ''<maven-release-sec>''/security.authenticator.userPassword.client]
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/security/security.authenticator.userPassword.client/ ''{maven-release-sec}''/security.authenticator.userPassword.client]
 |-
 |  Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/security/security.authenticator.userPassword.client/ ''<maven-snapshots-sec>''/security.authenticator.userPassword.client]
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/security/security.authenticator.userPassword.client/ ''{maven-snapshots-sec}''/security.authenticator.userPassword.client]
 |-
 |}
 ___Features___
@@ -119,16 +132,16 @@ ___Bundles___
 | [http://forge.universaal.org/svn/uaalsecurity/trunk/security.authenticator.profile''&lt;svn&gt;''/uaalsecurity/trunk/security.authenticator.profile]
 |-
 |  Continuous Integration
-| [http://depot.universaal.org/hudson/job/security/org.universAAL.security$security.authenticator.profile/ ''<ci-sec>''/org.universAAL.security$security.authenticator.profile/]
+| [http://depot.universaal.org/hudson/job/security/org.universAAL.security$security.authenticator.profile/ ''{ci-sec}''/org.universAAL.security$security.authenticator.profile/]
 |-
 |  Javadoc
-| [http://depot.universaal.org/hudson/job/security/site/security.authenticator.profile/apidocs/index.html ''<ci-sec>''/org.universAAL.security$security.authenticator.profile/javadoc]
+| [http://depot.universaal.org/hudson/job/security/site/security.authenticator.profile/apidocs/index.html ''{ci-sec}''/org.universAAL.security$security.authenticator.profile/javadoc]
 |-
 |  Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/security/security.authenticator.profile/ ''<maven-release-sec>''/security.authenticator.profile]
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/security/security.authenticator.profile/ ''{maven-release-sec}''/security.authenticator.profile]
 |-
 |  Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/security/security.authenticator.profile/ ''<maven-snapshots-sec>''/security.authenticator.profile]
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/security/security.authenticator.profile/ ''{maven-snapshots-sec}''/security.authenticator.profile]
 |-
 |}
 ___Features___
@@ -169,16 +182,16 @@ ___Bundles___
 | [http://forge.universaal.org/svn/uaalsecurity/trunk/security.authenticator.dummy''&lt;svn&gt;''/uaalsecurity/trunk/security.authenticator.dummy]
 |-
 |  Continuous Integration
-| [http://depot.universaal.org/hudson/job/security/org.universAAL.security$security.authenticator.dummy/ ''<ci-sec>''/org.universAAL.security$security.authenticator.dummy/]
+| [http://depot.universaal.org/hudson/job/security/org.universAAL.security$security.authenticator.dummy/ ''{ci-sec}''/org.universAAL.security$security.authenticator.dummy/]
 |-
 |  Javadoc
-| [http://depot.universaal.org/hudson/job/security/site/security.authenticator.dummy/apidocs/index.html ''<ci-sec>''/org.universAAL.security$security.authenticator.dummy/javadoc]
+| [http://depot.universaal.org/hudson/job/security/site/security.authenticator.dummy/apidocs/index.html ''{ci-sec}''/org.universAAL.security$security.authenticator.dummy/javadoc]
 |-
 |  Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/security/security.authenticator.dummy/ ''<maven-release-sec>''/security.authenticator.dummy]
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/security/security.authenticator.dummy/ ''{maven-release-sec}''/security.authenticator.dummy]
 |-
 |  Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/security/security.authenticator.dummy/ ''<maven-snapshots-sec>''/security.authenticator.dummy]
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/security/security.authenticator.dummy/ ''{maven-snapshots-sec}''/security.authenticator.dummy]
 |-
 |}
 ___Features___
@@ -213,16 +226,16 @@ ___Bundles___
 | [http://forge.universaal.org/svn/uaalsecurity/trunk/security.session.manager''&lt;svn&gt;''/uaalsecurity/trunk/security.session.manager]
 |-
 |  Continuous Integration
-| [http://depot.universaal.org/hudson/job/security/org.universAAL.security$security.session.manager/ ''<ci-sec>''/org.universAAL.security$security.session.manager/]
+| [http://depot.universaal.org/hudson/job/security/org.universAAL.security$security.session.manager/ ''{ci-sec}''/org.universAAL.security$security.session.manager/]
 |-
 |  Javadoc
-| [http://depot.universaal.org/hudson/job/security/site/security.session.manager/apidocs/index.html ''<ci-sec>''/org.universAAL.security$security.session.manager/javadoc]
+| [http://depot.universaal.org/hudson/job/security/site/security.session.manager/apidocs/index.html ''{ci-sec}''/org.universAAL.security$security.session.manager/javadoc]
 |-
 |  Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/security/security.session.manager/ ''<maven-release-sec>''/security.session.manager]
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/security/security.session.manager/ ''{maven-release-sec}''/security.session.manager]
 |-
 |  Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/security/security.session.manager/ ''<maven-snapshots-sec>''/security.session.manager]
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/security/security.session.manager/ ''{maven-snapshots-sec}''/security.session.manager]
 |-
 |}
 ___Features___
@@ -231,3 +244,4 @@ ___Design decisions & specification___
 Device bounded sessions are used when there is no location information of the user or the AALSpace, enabling a classic session.
 
 Location bounded session are used when there is information of location of the users and devices. This enables the user to move freely through the AAL Space maintaining it's session. The location bounded session is the uppermost tree node in the location tree where the user is alone, or the position the user is in if there are more than one users in the same location.
+-->
