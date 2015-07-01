@@ -1,29 +1,10 @@
-<span style="font-size: small">
-[[Home|<< prev]]
-</span> <span style="font-size: medium"> | 
-[[Home|1]] 
-['''2''']
-[[Main tasks in the development plan|3]]
-[[User Authentication and Session Management|4]] 
-| </span> <span style="font-size: small"> 
-[[Main tasks in the development plan|next >>]]</span>
-
- 
-
-
-
-<font size="6">General Design Decisions from Consolidation Process</font>
-
-
-
-== Design decisions ==
-
-===Reference scenario===
+<!--
+___Reference scenario___
 "Susan father has 77 years old and he lives alone in her house. Susan has heard about AAL services and decides to search in the uStore a service that helps her father with her nutritional habits. She has a registration in uStore as caregiver to her father with his permission, so first of all she logs in the uStore and provides a reference to her father’s profile. She defines some key words in the uStore searcher and the search engine executes a search based on the input. <br> Immediately Susan can analyze the search results that are adjusted based on her father's profile and the environment installed in the John's home. Susan finds a complete Nutritional service, besides there is a special offer: one payment before ordering the hardware and the software comes free as part of this service so Susan decides to buy it. <br> Recently, John has had a couple of falls and Susan is worried that I will happen again. As Susan is very satisfied with the services of the uStore, she decides to explore the uStore web site searching services for "emergency and personal risk management". She receives a list of suitable services sorted by rate. She reads comments that were written by other user and help him to decide what service is better for her father. The tracking application service will track her father 24/7 in indoors and outdoors environments and will notify/alert Susan if her father is in risky situation (falls, out of predefined area…). Three days later a service delivery provider goes to John house, installed the physical devices and left running the service. During installation, the service clearly identifies that service will access the GPS data from the mobile data continuously and additionally also access the address book to call for help when required. Susan father’s has to allow these to install the service and can be assured that no other data is accessible to the service. Susan father’s always takes her mobile device, were the tracking application is running constantly, since the service have been installed. <br> Susan father is in her house and in the morning he feels unwell and press the panic button in her mobile device integrated in the tracking application service. Immediately, the system accesses the address book to call for help and alerts Susan. The system starts a videoconference and Susan can talk with her father. After some minutes John recovers and decides to go out home to buy some things.  The tracking application service continues working and the system knows in every moment where the assisted person is. Susan is 50 kilometres away her father’s house and in this moment she is working so it is impossible for her visits her father.  However the tracking application has a web based interface with a map (i.e. provided by an API of Google Maps) where she can follow her father location in real time, plotted in the map. This web based interface is an authoring tool. Thank to that tool Susan is calm because she knows in every moment where her father is and where to find him in case of risk."
 
 This reference scenario can be found in eRoom<ref>Scenario definition: https://project.sintef.no/eRoomReq/Files/ikt/ICT-20097-ICTAgeing/0_4405f/scenario%201st%20version.docx</ref>.
-
-=== Sensitive assets ===
+-->
+== Sensitive assets ==
 
 ''User data''
 
@@ -45,12 +26,12 @@ End-users might not only communicate with service providers, but also use the AA
 
 The fact that some person is a member of a certain service can already leak sensitive information about that person
 
-=== Threat analysis for universAAL ===
+== Threat analysis for universAAL ==
 
-==== Areas to secure ====
+=== Areas to secure ===
 [[https://raw.githubusercontent.com/wiki/universAAL/security/Areas_to_Secure.png]]
 
-==== Threat analysis for integrity ====
+=== Threat analysis for integrity ===
 
 {| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | Threats
@@ -181,7 +162,7 @@ The fact that some person is a member of a certain service can already leak sens
 | Medium 
 |}
 
-==== Threat analysis for confidentiality ====
+=== Threat analysis for confidentiality ===
 
 {| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | Threats
@@ -277,17 +258,18 @@ The fact that some person is a member of a certain service can already leak sens
 | High
 |}
 
-== Analysis of input projects ==
+<!--
+__ Analysis of input projects __
 
-=== Explanation of security mechanisms ===
+___ Explanation of security mechanisms ___
 
-==== Transport Layer Security (TLS) ====
+____ Transport Layer Security (TLS) ____
 
 TLS is an industry de facto standard for providing transport level security. The main security functions provided by TLS consists of: authentication of nodes, point-to-point confidentiality and integrity. TLS is normally implemented on top of transport layer protocols (such as HTTP, FTP, SMTP, etc.). The most prominent use of TLS is to secure World Wide Web in the HTTPS protocol, widely being used for secure transactions in the domain of e-commerce.
 
 According to the TLS specifications, the server side authentication is mandatory while client side authentication is optional. Unilateral authentication is more apt for browser based scenarios where client wants to make sure that it is talking to a genuine server. This is also considered more suitable in the scenarios where the management of certificates is considered cumbersome task on the client side. The authentication is being performed by presenting x.509 certificates. Mutual authentication through x.509v3 certificates is usually used for communication inside big enterprises where the management of certification is considered to be an easy task. TLS supports different symmetric and asymmetric algorithms. The communicating parties agree on the use of the specific algorithm for the specific session during the handshake phase. The details about the different versions of TLS can be found in RFCs 2246, 4346 and 5246.
 
-==== XML Encryption ====
+____ XML Encryption ____
 XML encryption is a specification from W3C for encrypting any arbitrary digital content, also including XML document. The main advantage of the XML encryption over the TLS consists of: 1) XML encryption not only provides protection in transit but also at rest and 2) protocts data from intermediaries. In addition, XML encryption specification can be used to encrypt arbitrary part of an XML document. Few of the use cases where XML encryption can be used consists of transferring sensitive documents on the digital media or complex workflows.
 
 Useful links:
@@ -295,34 +277,34 @@ Useful links:
 * [http://www.ibm.com/developerworks/xml/library/x-encrypt/ An article from IBM developer works, part I]
 * [http://www.ibm.com/developerworks/library/x-encrypt2/ An article from IBM developer works, part II]
 
-==== XML Digital Signature ====
+____ XML Digital Signature ____
 The XML digital signature standard is a specification from W3C for signing any type of documents. The advantage of XML digital signature specifications over the alternatives such as as PKCS#7, CMS and pretty good privacy includes: 1) XML signature can be used to sign the selected portion of the XML document; and 2) different set lements in an XML document could be signed by different parties. There are three types of XML signatures: 1) enveloping signature, where the signature envelops the data to be signed; 2) enveloped signature, the signed XML document contains the signature as an element; and 3) detached signatures, the signed content is external to the signature element and is usually identified through an URI.
 
 Useful links:
 * [http://www.w3.org/TR/xmldsig-core/ XML Digital Signature specification ]
 * [http://msdn.microsoft.com/en-us/library/ms996502.aspx An article of Microsoft about Digital Signature ]
 
-==== XAdES (XML Advanced Electronic Signatures) ====
+____ XAdES (XML Advanced Electronic Signatures) ____
 
 XAdES is a specification from W3C. It basically extends the XML-Signature specification in order to support non-repudiation in accordance with the European "Directive 1999/93/EC of the European Parliament and of the Council of 13 December 1999 on a Community framework for electronic signatures". It basically six additional profiles as an extension to XML digital signature. The profiles are : XAdES, XAdES-T, XAdES-C, XAdES-X, XAdES-X-L and XAdES-A. Additional information about these profiles can be found at [http://www.w3.org/TR/XAdES/].
 
-==== IHE DSG ====
+____ IHE DSG ____
 
 IHE Document Digital Signature descirbes a standard way of applying XAdES for signing 
 medical documents. This is usally used in conjuntion with the IHE XDS suit of protocols however it could also be used as a stand alone. Currently, signatures are limited
 to by-reference signatures, where the signature is a reference to the whole document.
 
-==== Web Services (WS) Security ====
+____ Web Services (WS) Security ____
 The  Web Services Security (WS-Security) standard is a specification from OASIS (Organization for the Advancement of Structured Information Standards) in order to secure SOAP based web-services. The focus of this standard is on securing SOAP (Simple Object Access Protocol) messages between the two communicating SOAP nodes.  The communication between two SOAP nodes may also consists of consists of intermediaries, who may not be fully trusted. WS-Security provides message level confidentiality, integrity and non-repudiation of origin through the use of the XML-Encryption and XML-Signatures standards. The specification also specifies how to bind a security token (e.g. SAML token) with a SOAP message. The security features provided by WS-Security framework are not persistent in contrast to the direct use of the XML-Encryption and Signatures standards. This is due to the fact that the security context is being valid for the particular transaction and vanishes once the transaction is completed. This is akin to TLS. 
 WS-Security framework is very flexible and supports a number of symmmetric and assymmetric algorithms and security tokens such as X.509 certificates, username and password tokens, Kerberos tickets, SAML tokens, etc. In order to achieve advance security features, other OASIS standards could be used on the top of WS-Security such as WS-SecureConversation, WS-Trust, WS-Federation, WS-Privacy etc.
 
 Disadavantages of WS-Security includes 1:) cumbersome to configure, 2) supplements a lot of metadata to the SOAP message and 3) processing overhead due to XML encryption and signature standards.
 
-==== WS-Trust ====
+____ WS-Trust ____
 
 In order to manage security tokens and brokering trust relatioships in the context of WS-Security framework, WS-Trust could be used which is a specification from OASIS. It provides a framework for requesting, issuing, renewing and validating security tokens e.g. SAML token, X.509 certificate, Kerberos token and establishing and managing trust relationships in the distributed business environments.
 
-=== Privacy & security in Amigo ===
+___ Privacy & security in Amigo ___
 
 The security architecture of Amigo specifically targets the networked home environment (Amigo Project, 2005). The Security & Privacy Service provides an interface to mechanisms for authentication and authorization. These mechanisms are based on the Kerberos5 mechanism and are provided by the authentication service and the authorization service that are part of the Base Middleware.
 
@@ -341,7 +323,7 @@ Second, the CAPriCE framework allows policies to capture the precision of the co
 
 Apart from access control through authentication and authorization, Amigo identifies the need for mechanisms for providing confidentiality and integrity of data that is being transferred. The need for such mechanisms is decided by communication endpoints, and therefore the Amigo framework does not provide these mechanisms itself. The reference architecture suggests some candidates: SSL/TLS7 and WS-Security8. Key distribution for such solutions can be supported by the authentication service and the security tokens.
 
-=== Privacy & security in GENESYS ===
+___ Privacy & security in GENESYS ___
 
 Security mechanisms in the GENESYS reference architecture template are spread over several levels (Obermaisser & Kopetz, 2009). By design, components can only communicate through the message passing mechanisms provided by the core services. This provides a clear separation of components.
 
@@ -371,7 +353,7 @@ Trust Management, which links both services and users to a trust level by provid
 
 Privacy Protection, which provides anonymity by allowing services to check the trust level of a user while hiding privacy sensitive information about the identity of a user. Furthermore it provides a mechanism to only grant access to personal information with consent of the owner.
 
-=== Privacy & security in MPOWER ===
+___ Privacy & security in MPOWER ___
 
 The most important functionality that the security services in the set of MPOWER Middleware Services provide is access control. The access control system consists of mechanisms for managing users, roles and access policies as well as authentication mechanisms. These mechanisms are spread out over several components. Security tokens are used to grant access to a service. One of the components of the security services takes care of managing these tokens.
 
@@ -379,12 +361,12 @@ Two authentication methods are implemented in the set of services delivered by t
 
 The security services provide an audit component as well. Services can contact it to store and retrieve audit logs. ''Image with all security services available''
 
-=== Privacy & security in OASIS ===
+___ Privacy & security in OASIS ___
 
 The Trust & Security Framework (TSF) module that is a part of the OASIS platform mainly performs user authentication. According to the component specification it also takes care of authorization. The document does however not describe any authorization mechanism.
 The authentication mechanism provides a session ID to a user after verifying the user‟s credentials (username and password). The session ID uniquely identifies the user and the device which requested authentication. To support this, the TSF module also takes care of the management of all user accounts, by providing mechanisms for registering new user accounts and for editing or removing the profile of existing users (OASIS Project, 2010).
 
-=== Privacy & security in PERSONA ===
+___ Privacy & security in PERSONA ___
 
 In early phases of the project the
 need for a “Privacy-Aware Identity
@@ -412,13 +394,13 @@ Administrators can also define security policies on the busses, defining which c
 take on which roles on which busses and also defining the allowed or disallowed communication
 partners of each component.
 
-=== Privacy & security in SOPRANO ===
+___ Privacy & security in SOPRANO ___
 
 No explicit information on security & privacy features available, however OSGi does provide an optional security layer, which is based on the Java 2 Security Architecture. In short, this provides mechanisms for secure service deployment and code based access control. The first of which prevents unwanted services to be connected to the system and code based access control can be used to restrict communication between services
 
-=== Open requirements in PERSONA ===
+___Open requirements in PERSONA ___
 
-==== PERSONA Middleware security overview ====
+____ PERSONA Middleware security overview ____
 
 The security mechanisms deal only with 
 * User identification 
@@ -431,7 +413,7 @@ User identification is achieved by including the user-ID in messages and calls, 
 System administrators '''manually install shared keys''' inside components that need to communicate in a secure way. In this way, components that have the shared key can communicate each other safely. Also, authentication is guarantee by embedded shared secret.
 Administrators can also define security policies on the busses, defining which components can take on which roles on which buses, and also defining the allowed or disallowed communication partners of each component.
 
-==== Partially satisfied requirements ====
+____ Partially satisfied requirements ____
 
 * R1. Confidentiality
 *: No references are provided.
@@ -445,12 +427,12 @@ Administrators can also define security policies on the busses, defining which c
 *: Major issues may arise if hardware constraint devices will be used.
 *: No references to the end-user applications requirements are provided.
 
-==== Technical requirements satisfaction ====
+____ Technical requirements satisfaction ____
 
 None of the technical requirements is completely fulfilled.
 A preliminary implementation gives access to a few security primitives; a low level of security is guaranteed by symmetric key encryption.
 
-=== CMS implementation projects and licenses (till 2011.05)===
+___ CMS implementation projects and licenses (till 2011.05)___
 ''CMS (Cryptographic Message Syntax)'' is an encapsulation syntax for data protection, derived from PKCS #7 (Public Key Cryptography Standards for digitally signed messages) version 1.5. It is used to digitally sign, digest, encrypt or authenticate arbitrary message content. The values and formats of CMS are generated using ASN.1( Abstract Syntax Notation), encoded in BER(Basic Encoding Rules) .The latest version of CMS is RFC 5652 (2009). It supports six content types and four KEK (key-encryption key) techniques which are used to encrypt CEK (Content Encryption Key). The contents types are data, signed-data, enveloped data, digested-data, encrypted-data and authenticated-data. The KEK used are key transport, key agreement, previously distributed symmetric and password-based keys. It also has extension mechanisms to support new key management schemes, additional certificate formats and revocation status information formats without further changes to the CMS.
  
 ''S/MIME (Secure/Multipurpose Internet Mail Extensions)'' develops a way to send and receive MIME data securely. The latest version is RFC 5751 (2010) with S/MIME v3.2. It originally used PKCS #7 secure message format. As PKCS #7 changed to CMS, it uses the specification of CMS to provide digital signature, encryption and compression of data.  
@@ -672,12 +654,12 @@ signed-data CMS objects, which can be used in S/MIME email messages and verifyin
 |Cons           ||
 |}
 
-== Adoption of technologies ==
+__ Adoption of technologies __
 
-=== CMS implementation projects ===
+___ CMS implementation projects ___
 After comparison, the Bouncy Castel Crypto API provides the most complete implementations in Java for CMS and S/MIME specifications and was therefore chosen to be used in universAAL.
 
-=== The encryption mechanisms from PERSONA ===
+___ The encryption mechanisms from PERSONA ___
 In PERSONA inter-component communication is done by sending messages by the peers. Every message sent between components on the same peer or residing on different peers, is encrypted with symmetric key shared between the peers during installation. This encryption mechanism was adopted in universAAL. The encryption is done in ''org.universAAL.middleware.sodapop.impl.CryptUtil'', by using DES/ECB/PKCS5Padding transformation (symmetic keys). Java Cryptographic Extension is used, concretely ''org.bouncycastle.jce.provider.BouncyCastleProvider''.
 
 Each message contains a universally unique ID.
@@ -706,12 +688,8 @@ The problems with the current mechanisms:
 
 Please note, that the middleware was refactored; the encryption is now done by the Communication Connector.
 
+-->
+
 == References ==
 <references/>
 
-== Chapters ==
-
-*[[Home|Introduction to the Security Expert Group]]
-*[[General Design Decisions from Consolidation Process|General Design Decisions from Consolidation Process]]
-*[[Main tasks in the development plan|Main tasks in the development plan]]
-*[[User Authentication and Session Management|User Authentication and Session Management]]
