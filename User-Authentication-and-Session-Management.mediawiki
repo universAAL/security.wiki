@@ -1,33 +1,31 @@
-<span style="font-size: small">
-[[Main tasks in the development plan|<< prev]]
-</span> <span style="font-size: medium"> | 
-[[Home|1]] 
-[[General Design Decisions from Consolidation Process|2]] 
-[[Main tasks in the development plan|3]]
-['''4''']
-| </span> <span style="font-size: small"> 
-next >> </span>
-
- 
-
-
-
-<font size="6">User Authentication and Session Management</font>
-
-
-
-==Black-box description==
+==Description==
 This component deals with the authentication of users with different authentication mechanisms (e.g. username/password or fingerprint) and Session Management for users in an AAL Space.
 
-==Requirements==
+===Features===
+
+===Artifacts===
+The following artefacts have been implemented:
+* Access Libraries Implementation
+** ''UserPassword Client Library'': API to simplify authentication of a user.
+* Authorization Implementations
+** ''Profile Authenticator'': authenticates users by querying data stored in CHe.
+** ''Dummy Authenticator'': authenticates users by always returning true (only used for tests).
+* Session Management Implementation
+** ''Session Manager'': handles authentication events and manages sessions.
+==Installation==
+
+==Configuration==
+
+<!--
+__Requirements__
 * '''RC2_TR1''' ''Entity identification and authentication'': System components shall identify and authenticate an entity (i.e. human users and other system components) that wants to use them
 * '''RC2_TR2''' ''Entity Authorization'': System components shall authorize human users and other system components before allowing them access to resources to prevent unauthorized access to and disclosure or usage of sensitive assets
 * '''RC2_TR6''' ''Usable Authentication'': Mechanisms for authentication that improve usability like Single-Sign-On or multiple security levels of authentication with different confidence levels (initially basic but when required more reliable authentication) shall be provided
 * '''RC2_TR8''' ''Context based access control'': Access control mechanisms shall be context aware to for instance prevent leaking de-tailed information in situations where less detailed information would have sufficed
 * '''RC2_TR12''' ''Authentication and authorization in the multi-user settings'': Entities shall be authenticated and authorized in the multi-user settings
 
-==Design decisions==
-===Overview===
+__Design decisions__
+___Overview___
 Authentication has two general stages:
 * The authentication is done by an Authenticator. It is in charge of finding the corresponding user (if there is) given some credentials.
 ** The data base of the credentials may be centralized, even as part of the CHe, in these cases there may be an authenticator backend service for the authenticator to call through the service bus. This process may even be encapsulated by means of a library that makes this calls easier for any authenticator (see also 'UserPassword Client Library').
@@ -46,12 +44,12 @@ Authenticators can revalidate authentications by republishing the authentication
 
 The notion of a 'session' will be a crutial component in the authorization mechanism of universAAL.
 
-===Session types===
+___Session types___
 As the AAL Space can consist of multiple nodes, we distinguish between two types of session:
 # ''DeviceBoundedSession'': classical session management - the session is only valid for a (certain set of) device(s).
 # ''LocationBoundedSession'': The session is valid for a location (where the user is located) and therefore valid for all devices within this location.
 
-===Ontology===
+___Ontology___
 The security ontology is responsible of defining security concepts and services. These main concepts include:
 * security subprofile, where a set of Credentials for each user will be stored
 * Credentials, a general class to allow any kind of credentials
@@ -67,20 +65,10 @@ The security ontology is responsible of defining security concepts and services.
 * The concept of session with the two basic types of sessions in universAAL: DeviceBoundedSession and LocationBoundedSession
 * The service definition for authorising users to locations and/or devices
 
-===Refinement in terms of software artefacts===
-The following artefacts have been implemented:
-* Access Libraries Implementation
-** ''UserPassword Client Library'': API to simplify authentication of a user.
-* Authorization Implementations
-** ''Profile Authenticator'': authenticates users by querying data stored in CHe.
-** ''Dummy Authenticator'': authenticates users by always returning true (only used for tests).
-* Session Management Implementation
-** ''Session Manager'': handles authentication events and manages sessions.
-
-==UserPassword Client Library==
-===Black box description===
+__UserPassword Client Library__
+___Black box description___
 This artifact provides means for authenticating users, by providing callers a simple interface to authenticate users, specially dealing with the two-step authentication for secure transmission of the credentials.
-===Bundles===
+___Bundles___
 {|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''UserPassword Client Library''
 |-
@@ -106,26 +94,18 @@ This artifact provides means for authenticating users, by providing callers a si
 | [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/security/security.authenticator.userPassword.client/ ''<maven-snapshots-sec>''/security.authenticator.userPassword.client]
 |-
 |}
-===Requirements===
-''see general requirements''
-===Features===
+___Features___
 * Easy interface for authenticating user by means of user password credentials.
-===Design decisions & specification===
+___Design decisions & specification___
 This artefact is meant to run on the same node as the component using it; it provides an API with two classes (''UserPaswordAuthenticatorClient'' and ''AuthenticationPublisher'') that simplifies the authentication and authentication propagation by direct method calls:
  User UserPaswordAuthenticatorClient.authenticate(String username, String password);
  void AuthenticationPublisher.authenticate(User u, Device d);
  void AuthenticationPublisher.deauthenticate(User u, Device d);
 
-===Implementation===
-====Initial implementation from selected input projects====
-This component provides a new functionality introduced with the univerAAL project. No similar mechanisms have been inherited from the input projects.
-====Work division====
-All Implementation is done by Fh-IGD.
-
-==Profile Authenticator==
-===Black box description===
+__Profile Authenticator__
+___Black box description___
 This artefact provides means for authenticating users with username and password according to data stored in CHe.
-===Bundles===
+___Bundles___
 {|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''Profile Authenticator''
 |-
@@ -151,12 +131,10 @@ This artefact provides means for authenticating users with username and password
 | [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/security/security.authenticator.profile/ ''<maven-snapshots-sec>''/security.authenticator.profile]
 |-
 |}
-===Requirements===
-''see general requirements''
-===Features===
+___Features___
 * two-step authentication: first ask for password digest to be used; then performs full username/password credentials authentication request, with password properly encrypted
 * verify username/password against the CHe database.
-===Design decisions & specification===
+___Design decisions & specification___
 In conjunction with the security.authenticator.userpassword.client the security.authenticator.profile will enable platform component or applications to authenticate users by means of username/password type credentials.
 The way To do this is by a double service call (calls 2 and 4), where the first one is to determine the encryption of the password. The second call is the authentication request itself, but using the fully encrypted authentication request.
 
@@ -174,16 +152,10 @@ The profile authenticator will call the CHe with specific SPARQL queries over th
 
 When the security.authenticator.userpassword.client recieves the response to call 2 it then uses the information provided to encrypt the password and therefore creating a valid authentication request (call 4). This request is validated against the content of the CHe (call 5), again using specifc SPARQL queries to icrease efficiency and avoid complete user list and information being logged. If there is a user that matches the credentials it return this user, if not it returns a specific error stating the username and/or password are not correct.
 
-===Implementation===
-====Initial implementation from selected input projects====
-This component provides a new functionality introduced with the univerAAL project. No similar mechanisms have been inherited from the input projects.
-====Work division====
-All Implementation is done by Fh-IGD.
-
-==Dummy Authenticator==
-===Black box description===
+__Dummy Authenticator__
+___Black box description___
 This artifact provides means for authenticating users with username and password. '''This artifact is meant for development purposes only and should only be used under controlled environments'''. It always validates the given user.
-===Bundles===
+___Bundles___
 {|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''Dummy Authenticator''
 |-
@@ -209,13 +181,11 @@ This artifact provides means for authenticating users with username and password
 | [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/security/security.authenticator.dummy/ ''<maven-snapshots-sec>''/security.authenticator.dummy]
 |-
 |}
-===Requirements===
-''see general requirements''
-===Features===
+___Features___
 * two-step authentication: first ask for password digest to be used; then performs full username/password credentials authentication request, with password properly encrypted
 * verify username/password always positive.
 * if username ends in cg the type of user returned will be CareGiver.
-===Design decisions & specification===
+___Design decisions & specification___
 This component works in the same manner as the security.authenticator.profile, in fact the use of both is exclusive, on certain situations this component can be used to substitute the profile authenticator. 
 
 How this component validates is peculiar, and therefore not recommended to be used. This component ALWAYS validates the user creating a valid user with the username provided.
@@ -226,16 +196,10 @@ Due to this process it is not necessary to call the CHe (calls 3 and 5).
 
 This component is intended only for developing and testing environments where the user administration is not so critical; it also serves the purpose of demonstrating different authentication provision mechanisms.
 
-===Implementation===
-====Initial implementation from selected input projects====
-This component provides a new functionality introduced with the univerAAL project. No similar mechanisms have been inherited from the input projects.
-====Work division====
-All Implementation is done by Fh-IGD.
-
-==Session Manager==
-===Black box description===
+__Session Manager__
+___Black box description___
 Sessions conceptually are the validity of an authentication over a location or device at a given moment in time. This artifact is in charge on generating adequate sessions for the users and maintaing them.
-===Bundles===
+___Bundles___
 {|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''Session Manager''
 |-
@@ -261,23 +225,9 @@ Sessions conceptually are the validity of an authentication over a location or d
 | [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/security/security.session.manager/ ''<maven-snapshots-sec>''/security.session.manager]
 |-
 |}
-===Requirements===
-''see general requirements''
-===Features===
+___Features___
 * handles authentication events and manages sessions
-===Design decisions & specification===
+___Design decisions & specification___
 Device bounded sessions are used when there is no location information of the user or the AALSpace, enabling a classic session.
 
 Location bounded session are used when there is information of location of the users and devices. This enables the user to move freely through the AAL Space maintaining it's session. The location bounded session is the uppermost tree node in the location tree where the user is alone, or the position the user is in if there are more than one users in the same location.
-===Implementation===
-====Initial implementation from selected input projects====
-This component provides a new functionality introduced with the univerAAL project. No similar mechanisms have been inherited from the input projects.
-====Work division====
-All Implementation is done by Fh-IGD.
-
-==Chapters==
-
-*[[Home|Introduction to the Security Expert Group]]
-*[[General Design Decisions from Consolidation Process|General Design Decisions from Consolidation Process]]
-*[[Main tasks in the development plan|Main tasks in the development plan]]
-*[[User Authentication and Session Management|User Authentication and Session Management]]
