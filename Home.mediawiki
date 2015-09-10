@@ -33,7 +33,7 @@ We identify three main features that characterize all the AAL scenarios, and mus
 *''Supervision''
 
 The security group is going to identify the major threats in the AAL scenarios: user privacy and system attacks.
- 
+
 *''User privacy'': The disclosure of health details, personal preferences, habits and lifestyle, can easily lead to discrimination, blackmailing and problems in human relations. Data-mining issues, for example the possibility of a retailer being able to monitor the shopping behavior of customers can not only lead to an optimized supply chain, it may also be the basis of the “transparent customer” who can be manipulated and controlled.
 *''Identity theft'': Identity theft is the act of obtaining identity information without the concerned person’s consent and for future activities criminal or not (intent). The more widely personal information becomes available, the greater is the risk of it being stolen by malicious persons and being used for fraud and other illegal activities.
 *''Malicious attacks'': The term “malicious attack” subsumes a number of ways in which people attempt to access or damage a computer, mobile phone or other device. Such attacks can take many forms, can be active or passive. An active attack is a deliberate alteration or destruction of data or creation of false data. A passive attack consists of unauthorized monitoring, but not alteration or destruction of data (e.g., wiretapping).
