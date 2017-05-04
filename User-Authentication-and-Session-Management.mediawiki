@@ -1,5 +1,5 @@
 ==Description==
-This component deals with the authentication of users with different authentication mechanisms (e.g. username/password or fingerprint) and Session Management for users in an AAL Space.
+This component deals with the authentication of users with different authentication mechanisms (e.g. username/password or fingerprint) and Session Management for users in an uSpace.
 
 ===Features===
 * Easy interface for authenticating user by means of user password credentials.
@@ -58,7 +58,7 @@ Authenticators can revalidate authentications by republishing the authentication
 The notion of a 'session' will be a crutial component in the authorization mechanism of universAAL.
 
 ___Session types___
-As the AAL Space can consist of multiple nodes, we distinguish between two types of session:
+As the uSpace can consist of multiple nodes, we distinguish between two types of session:
 # ''DeviceBoundedSession'': classical session management - the session is only valid for a (certain set of) device(s).
 # ''LocationBoundedSession'': The session is valid for a location (where the user is located) and therefore valid for all devices within this location.
 
@@ -241,7 +241,7 @@ ___Bundles___
 ___Features___
 * handles authentication events and manages sessions
 ___Design decisions & specification___
-Device bounded sessions are used when there is no location information of the user or the AALSpace, enabling a classic session.
+Device bounded sessions are used when there is no location information of the user or the uSpace, enabling a classic session.
 
-Location bounded session are used when there is information of location of the users and devices. This enables the user to move freely through the AAL Space maintaining it's session. The location bounded session is the uppermost tree node in the location tree where the user is alone, or the position the user is in if there are more than one users in the same location.
+Location bounded session are used when there is information of location of the users and devices. This enables the user to move freely through the uSpace maintaining it's session. The location bounded session is the uppermost tree node in the location tree where the user is alone, or the position the user is in if there are more than one users in the same location.
 -->

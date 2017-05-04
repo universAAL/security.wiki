@@ -43,7 +43,7 @@ The fact that some person is a member of a certain service can already leak sens
 |-
 | T1 
 | Family member
-| AAL Space (measurement devices, gateway)
+| uSpace (measurement devices, gateway)
 | Wants to make use of the devices either for fun or for medical purposes.
 | Data is not associated with the right patient.
 | High
@@ -58,7 +58,7 @@ The fact that some person is a member of a certain service can already leak sens
 |-
 | T3
 | Internet hacker/malware provider
-| AAL Space (gateway)
+| uSpace (gateway)
 | Hacking devices for fun
 | Change data.
 | Low (except if PC).
@@ -121,7 +121,7 @@ The fact that some person is a member of a certain service can already leak sens
 |-
 | T12
 | End user
-| AAL Space (Home)
+| uSpace (Home)
 | unintenctionally introducing virus when end user wants to make use of  open port (not controlled by uAAL) on the AAL aware node.
 | Universaal software can be affected by a virus (e.g. introduced in a usb stick)
 | High
@@ -144,14 +144,14 @@ The fact that some person is a member of a certain service can already leak sens
 | A hacker/neighbor/a family member
 | Playback attack on LAN, Internet  
 | Vandalism 
-| feed wrong data into the AAL Space
+| feed wrong data into the uSpace
 | Medium
 |-
 | T17   
 | A hacker or neighbor  
 | Internet (or WAN-IF)  
 | Vandalism 
-| Interfere with the network flow from the gateway to the Internet and send wrong data on behalf of AAL space to a remote system
+| Interfere with the network flow from the gateway to the Internet and send wrong data on behalf of uSpace to a remote system
 | High
 |-
 | T18
@@ -240,7 +240,7 @@ The fact that some person is a member of a certain service can already leak sens
 | A hacker
 | Exporting gateway
 | Blackmail/Identity Theft
-| Connect to AAL Space thru the gateway and steal information
+| Connect to uSpace through the gateway and steal information
 | High
 |-
 | T11
